@@ -24,3 +24,11 @@ strictPeerDependencies: true
 
 # Fail on invalid SSL/TLS certificates
 strictSsl: true
+
+# @rspack/binding-wasm32-wasi (optional, wasm only) pins @emnapi 2.0.0-beta.4,
+# but @napi-rs/wasm-runtime@1.2.7 peer range stops at 2.0.0-beta.3.
+# Scoped exception; remove once upstream ranges line up.
+peerDependencyRules:
+  allowedVersions:
+    "@napi-rs/wasm-runtime>@emnapi/core": "2.0.0-beta.4"
+    "@napi-rs/wasm-runtime>@emnapi/runtime": "2.0.0-beta.4"
